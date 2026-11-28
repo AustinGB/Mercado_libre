@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de usabilidad | Mercado Libre</title>
+<style>
+:root{--yellow:#ffe600;--ink:#252525;--muted:#666;--line:#e6e8ec;--bg:#f5f6f8;--blue:#3483fa;--green:#16845b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:var(--yellow);padding:20px max(22px,calc((100% - 1180px)/2));box-shadow:0 2px 6px #0001}
+header .brand{font-size:24px;font-weight:800}header p{margin:4px 0 0}
+main{max-width:1180px;margin:24px auto;padding:0 18px}
+.hero{background:white;border-radius:14px;padding:22px;margin-bottom:18px;border:1px solid var(--line)}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.metric,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}
+.metric strong{display:block;font-size:27px;margin-top:4px}.metric span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button,.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+.tabs button{background:#e8e9ec;color:#333}.tabs button.active{background:var(--ink);color:white}
+.btn.primary{background:var(--blue);color:white}.btn.dark{background:var(--ink);color:white}.btn.light{background:#eef0f3}.btn.danger{background:#fae8e7;color:var(--red)}
+.panel{display:none}.panel.active{display:block}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfd3d8;border-radius:7px;font:inherit;background:white}
+textarea{min-height:72px;resize:vertical}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f8fa}
+.table-wrap{overflow:auto}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#eef2f7;font-size:12px}
+.small{font-size:12px;color:var(--muted)}.taskbox{padding:12px;border:1px solid var(--line);border-radius:9px;margin:10px 0}
+.bar{height:12px;background:#eceff3;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--blue)}
+canvas{width:100%;max-width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:white}
+.notice{background:#fff8d7;border:1px solid #f0df83;padding:12px;border-radius:9px;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}main{padding:0 12px}}
+@media print{body{background:white}.tabs,.form-actions,.no-print,header{display:none!important}.panel{display:block!important;page-break-inside:avoid}.card,.metric,.hero{break-inside:avoid}main{max-width:none;margin:0}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">mercado libre <span style="font-size:13px;font-weight:500">| Laboratorio UX</span></div><p>Protocolo y registro de prueba de usabilidad</p></header>
+<main>
+<section class="hero">
+<h1>Evaluación de usabilidad de Mercado Libre</h1>
+<p class="sub">Instrumento para registrar cinco participantes y cinco tareas (25 intentos). Los resultados se guardan localmente en este navegador.</p>
+<div class="notice"><b>Importante:</b> registra únicamente resultados observados durante las pruebas reales. No completes intentos ni respuestas por los participantes. Usa códigos U01–U05 y evita capturar datos personales.</div>
+<div class="grid">
+<div class="metric"><span>Intentos registrados</span><strong id="mAttempts">0 / 25</strong></div>
+<div class="metric"><span>Éxito sin ayuda</span><strong id="mSuccess">—</strong></div>
+<div class="metric"><span>Tiempo promedio</span><strong id="mTime">—</strong></div>
+<div class="metric"><span>Satisfacción promedio</span><strong id="mSat">—</strong></div>
+</div>
+</section>
+<nav class="tabs no-print">
+<button class="active" data-tab="protocol">Protocolo</button><button data-tab="register">Registrar intento</button><button data-tab="results">Resultados</button><button data-tab="participants">Participantes</button>
+</nav>
+<section id="protocol" class="panel active">
+<div class="card">
+<h2>1. Objetivo y perfil</h2>
+<p>Evaluar la facilidad de uso de Mercado Libre mediante cinco tareas representativas, identificando dificultades de navegación, comprensión de precios, identificación de publicidad, legibilidad de información y gestión de avisos.</p>
+<p><b>Perfil:</b> personas mayores de 18 años con conocimientos básicos de navegación web; preferentemente con experiencia en compras en línea.</p>
+<h2 style="margin-top:22px">2. Las cinco tareas</h2>
+<div id="taskDescriptions"></div>
+<h2 style="margin-top:22px">3. Indicadores de medición</h2>
+<table><thead><tr><th>Indicador</th><th>Regla</th></tr></thead><tbody>
+<tr><td>Resultado</td><td>Éxito sin ayuda, éxito con asistencia, fallo o abandono.</td></tr>
+<tr><td>Tiempo</td><td>Segundos desde el inicio hasta completar, abandonar o alcanzar el límite.</td></tr>
+<tr><td>Errores</td><td>Acciones incorrectas observables según el criterio acordado antes de la prueba.</td></tr>
+<tr><td>Ayuda</td><td>Solicitudes e intervenciones del moderador.</td></tr>
+<tr><td>Satisfacción</td><td>Escala de 1 (muy insatisfecho) a 5 (muy satisfecho), respondida por el participante.</td></tr>
+</tbody></table>
+<h2 style="margin-top:22px">4. Guion del moderador</h2>
+<p>“Gracias por participar. Estamos evaluando el sistema, no tus habilidades. Realiza las tareas como lo harías normalmente. Puedes expresar tus dudas y dejar de participar cuando quieras. Registraremos los resultados sin publicar tu identidad. ¿Aceptas participar?”</p>
+<p class="small">Si se graba pantalla, voz o imagen, solicita autorización específica. No registres contraseñas ni datos personales innecesarios.</p>
+<h2 style="margin-top:22px">5. Entrevista final</h2>
+<ol><li>¿Qué opinión general tienes del sistema? ¿Qué funcionó bien?</li><li>¿Qué dificultades encontraste? ¿Qué cambiarías y por qué?</li><li>¿Qué tan satisfecho estás con el sistema, del 1 al 5?</li></ol>
+</div>
+</section>
+<section id="register" class="panel">
+<div class="card">
+<h2>Registrar un intento</h2><p class="sub">Captura un registro por cada participante y tarea. El límite previsto es de 25 intentos.</p>
+<form id="attemptForm">
+<div class="row">
+<div><label for="participant">Participante</label><select id="participant" required><option value="">Selecciona</option><option>U01</option><option>U02</option><option>U03</option><option>U04</option><option>U05</option></select></div>
+<div><label for="task">Tarea</label><select id="task" required></select></div>
+<div><label for="outcome">Resultado</label><select id="outcome" required><option value="">Selecciona</option><option value="Éxito sin ayuda">Éxito sin ayuda</option><option value="Éxito con asistencia">Éxito con asistencia</option><option value="Fallo">Fallo</option><option value="Abandono">Abandono</option></select></div>
+<div><label for="seconds">Tiempo (segundos)</label><input id="seconds" type="number" min="0" step="1" required placeholder="Ej. 58"></div>
+<div><label for="errors">Errores observados</label><input id="errors" type="number" min="0" step="1" value="0" required></div>
+<div><label for="help">Solicitudes/intervenciones de ayuda</label><input id="help" type="number" min="0" step="1" value="0" required></div>
+<div><label for="satisfaction">Satisfacción (1 a 5)</label><select id="satisfaction"><option value="">Sin respuesta</option><option value="1">1 - Muy insatisfecho</option><option value="2">2 - Insatisfecho</option><option value="3">3 - Neutral</option><option value="4">4 - Satisfecho</option><option value="5">5 - Muy satisfecho</option></select></div>
+<div><label for="date">Fecha de prueba</label><input id="date" type="date" required></div>
+</div>
+<label for="observation">Observaciones y comentarios textuales</label><textarea id="observation" placeholder="Anota hechos observables o palabras del participante. Distingue observación de interpretación."></textarea>
+<div class="form-actions"><button class="btn primary" type="submit">Guardar intento</button><button class="btn light" type="reset">Limpiar formulario</button></div>
+</form>
+</div>
+<div class="card" style="margin-top:14px"><h3>Registros capturados</h3><div class="table-wrap"><table><thead><tr><th>Usuario</th><th>Tarea</th><th>Resultado</th><th>Tiempo</th><th>Errores</th><th>Ayuda</th><th>Sat.</th><th></th></tr></thead><tbody id="attemptRows"><tr><td colspan="8">Aún no hay intentos registrados.</td></tr></tbody></table></div></div>
+</section>
+<section id="results" class="panel">
+<div class="card">
+<h2>Resultados y análisis</h2><p class="sub">Las métricas se calculan únicamente con los intentos guardados.</p>
+<div class="row" style="margin-top:15px"><div><h3>Intentos por tarea</h3><canvas id="taskChart" width="520" height="240"></canvas></div><div><h3>Distribución de resultados</h3><canvas id="outcomeChart" width="520" height="240"></canvas></div></div>
+<h3 style="margin-top:22px">Resumen por tarea</h3><div class="table-wrap"><table><thead><tr><th>Tarea</th><th>Intentos</th><th>Éxito sin ayuda</th><th>Tiempo promedio</th><th>Errores</th><th>Ayuda</th></tr></thead><tbody id="summaryRows"></tbody></table></div>
+<h3 style="margin-top:22px">Lectura automática de los datos</h3><div id="analysisText" class="notice">Todavía no hay datos suficientes. Registra intentos reales para generar el análisis.</div>
+<div class="form-actions no-print"><button class="btn dark" onclick="window.print()">Imprimir / Guardar PDF</button><button class="btn primary" id="exportJson">Exportar JSON</button><button class="btn light" id="exportCsv">Exportar CSV</button></div>
+</div>
+</section>
+<section id="participants" class="panel">
+<div class="card"><h2>Control de participantes</h2><p class="sub">Usa códigos anónimos. Marca la participación solo cuando la persona haya realizado la sesión.</p><div class="table-wrap"><table><thead><tr><th>Código</th><th>Sesión realizada</th><th>Consentimiento verbal</th><th>Notas no identificables</th></tr></thead><tbody id="participantRows"></tbody></table></div><p class="small">La participación debe ser voluntaria. No publiques nombres ni datos de contacto.</p></div>
+</section>
+</main>
+<footer>Instrumento académico de evaluación de usabilidad · Mercado Libre · Datos guardados en este dispositivo</footer>
+<script>
+const tasks=[
+{title:"Encontrar la opción de devolución",scenario:"Compraste unos audífonos JBL Tune 520BT y recibiste el producto, pero decidiste que deseas devolverlo.",goal:"Localiza la compra e identifica cómo iniciar una devolución.",success:"Encuentra la opción de devolución e identifica el plazo disponible sin recibir ayuda.",target:60,limit:120},
+{title:"Identificar el precio total",scenario:"Estás interesado en comprar unos audífonos JBL Tune 520BT y necesitas conocer cuánto pagarás realmente.",goal:"Consulta el precio e identifica si el envío está incluido.",success:"Identifica correctamente el total que deberá pagar y si incluye el envío.",target:45,limit:90},
+{title:"Identificar productos patrocinados",scenario:"Necesitas comprar audífonos Bluetooth y realizas una búsqueda en Mercado Libre.",goal:"Identifica cuáles productos aparecen como resultados patrocinados.",success:"Distingue correctamente los productos patrocinados de los resultados orgánicos.",target:30,limit:60},
+{title:"Consultar información de compra",scenario:"Encontraste unos audífonos que te interesan y necesitas conocer las condiciones de venta.",goal:"Consulta quién vende el producto, cuánto cuesta el envío y las condiciones de devolución.",success:"Identifica correctamente los tres datos solicitados.",target:45,limit:90},
+{title:"Interactuar con los avisos",scenario:"Entras por primera vez a Mercado Libre para buscar audífonos Bluetooth y aparecen avisos de ubicación y cookies.",goal:"Gestiona los avisos y realiza una búsqueda sin que obstaculicen la navegación.",success:"Accede a los filtros y resultados sin que los avisos bloqueen el contenido.",target:60,limit:120}
+];
+let attempts=JSON.parse(localStorage.getItem("mlux_attempts")||"[]");
+let participants=JSON.parse(localStorage.getItem("mlux_participants")||"{}");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("mlux_attempts",JSON.stringify(attempts));localStorage.setItem("mlux_participants",JSON.stringify(participants));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function init(){
+$("task").innerHTML='<option value="">Selecciona</option>'+tasks.map((t,i)=>`<option value="${i+1}">T${i+1} · ${t.title}</option>`).join("");
+$("date").value=new Date().toISOString().slice(0,10);
+$("taskDescriptions").innerHTML=tasks.map((t,i)=>`<div class="taskbox"><b>T${i+1}. ${t.title}</b><p><b>Escenario:</b> ${t.scenario}</p><p><b>Tarea:</b> ${t.goal}</p><p><b>Éxito:</b> ${t.success}</p><span class="tag">Objetivo: ${t.target}s</span> <span class="tag">Límite: ${t.limit}s</span></div>`).join("");
+$("participantRows").innerHTML=["U01","U02","U03","U04","U05"].map(u=>`<tr><td><b>${u}</b></td><td><input type="checkbox" style="width:auto" data-p="${u}" data-k="done" ${participants[u]?.done?"checked":""}></td><td><input type="checkbox" style="width:auto" data-p="${u}" data-k="consent" ${participants[u]?.consent?"checked":""}></td><td><input type="text" data-p="${u}" data-k="note" value="${esc(participants[u]?.note||"")}" placeholder="Opcional"></td></tr>`).join("");
+document.querySelectorAll("[data-p]").forEach(el=>el.addEventListener("change",()=>{let u=el.dataset.p,k=el.dataset.k;participants[u]=participants[u]||{};participants[u][k]=el.type==="checkbox"?el.checked:el.value;localStorage.setItem("mlux_participants",JSON.stringify(participants))}));
+render();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));if(b.dataset.tab==="results")drawCharts()});
+$("attemptForm").addEventListener("submit",e=>{e.preventDefault();let a={id:Date.now(),participant:$("participant").value,task:+$("task").value,outcome:$("outcome").value,seconds:+$("seconds").value,errors:+$("errors").value,help:+$("help").value,satisfaction:$("satisfaction").value===""?null:+$("satisfaction").value,date:$("date").value,observation:$("observation").value};if(attempts.some(x=>x.participant===a.participant&&x.task===a.task)){if(!confirm("Ya existe un intento para este participante y tarea. ¿Deseas guardar otro registro de todas formas?"))return}attempts.push(a);save();e.target.reset();$("date").value=new Date().toISOString().slice(0,10);});
+function render(){
+$("mAttempts").textContent=attempts.length+" / 25";
+let ok=attempts.filter(a=>a.outcome==="Éxito sin ayuda").length;
+$("mSuccess").textContent=attempts.length?Math.round(ok/attempts.length*100)+"%":"—";
+$("mTime").textContent=attempts.length?(attempts.reduce((s,a)=>s+a.seconds,0)/attempts.length).toFixed(1)+" s":"—";
+let sats=attempts.filter(a=>a.satisfaction!==null);$("mSat").textContent=sats.length?(sats.reduce((s,a)=>s+a.satisfaction,0)/sats.length).toFixed(1)+"/5":"—";
+$("attemptRows").innerHTML=attempts.length?attempts.slice().reverse().map(a=>`<tr><td>${a.participant}</td><td>T${a.task}</td><td>${esc(a.outcome)}</td><td>${a.seconds}s</td><td>${a.errors}</td><td>${a.help}</td><td>${a.satisfaction??"—"}</td><td><button class="btn danger" onclick="removeAttempt(${a.id})">Eliminar</button></td></tr>`).join(""):'<tr><td colspan="8">Aún no hay intentos registrados.</td></tr>';
+let outcomes=["Éxito sin ayuda","Éxito con asistencia","Fallo","Abandono"];
+$("summaryRows").innerHTML=tasks.map((t,i)=>{let arr=attempts.filter(a=>a.task===i+1),success=arr.filter(a=>a.outcome==="Éxito sin ayuda").length;return `<tr><td>T${i+1}. ${t.title}</td><td>${arr.length}</td><td>${arr.length?Math.round(success/arr.length*100)+"%":"—"}</td><td>${arr.length?(arr.reduce((s,a)=>s+a.seconds,0)/arr.length).toFixed(1)+" s":"—"}</td><td>${arr.reduce((s,a)=>s+a.errors,0)}</td><td>${arr.reduce((s,a)=>s+a.help,0)}</td></tr>`}).join("");
+let failed=attempts.filter(a=>a.outcome==="Fallo"||a.outcome==="Abandono").length;
+$("analysisText").textContent=attempts.length?`Se han registrado ${attempts.length} de 25 intentos previstos. ${ok} intentos (${Math.round(ok/attempts.length*100)}%) terminaron en éxito sin ayuda y ${failed} terminaron en fallo o abandono. Se registraron ${attempts.reduce((s,a)=>s+a.errors,0)} errores y ${attempts.reduce((s,a)=>s+a.help,0)} solicitudes/intervenciones de ayuda. Revisa los comentarios de cada sesión antes de formular conclusiones; estos datos son exploratorios y no representan a toda la población.`:"Todavía no hay datos suficientes. Registra intentos reales para generar el análisis.";
+}
+function removeAttempt(id){if(confirm("¿Eliminar este registro?")){attempts=attempts.filter(a=>a.id!==id);save()}}
+function barChart(canvasId,labels,values,max){let c=$(canvasId),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.font="12px Arial";let left=150,top=20,barH=24,gap=16;labels.forEach((lab,i)=>{let y=top+i*(barH+gap),v=values[i]||0;ctx.fillStyle="#333";ctx.fillText(lab.slice(0,23),8,y+17);ctx.fillStyle="#e9edf2";ctx.fillRect(left,y,w-left-25,barH);ctx.fillStyle="#3483fa";ctx.fillRect(left,y,(w-left-25)*(v/(max||1)),barH);ctx.fillStyle="#333";ctx.fillText(String(v),left+(w-left-25)*(v/(max||1))+6,y+17)})}
+function drawCharts(){barChart("taskChart",tasks.map((t,i)=>"T"+(i+1)),tasks.map((t,i)=>attempts.filter(a=>a.task===i+1).length),5);let names=["Éxito sin ayuda","Éxito con asistencia","Fallo","Abandono"],vals=names.map(n=>attempts.filter(a=>a.outcome===n).length);barChart("outcomeChart",names,vals,Math.max(1,...vals))}
+$("exportJson").onclick=()=>download("resultados_usabilidad_mercado_libre.json",JSON.stringify({project:"Evaluación de usabilidad de Mercado Libre",exportedAt:new Date().toISOString(),participants,attempts},null,2),"application/json");
+$("exportCsv").onclick=()=>{let rows=[["participante","tarea","resultado","segundos","errores","ayuda","satisfaccion","fecha","observaciones"],...attempts.map(a=>[a.participant,a.task,a.outcome,a.seconds,a.errors,a.help,a.satisfaction??"",a.date,a.observation])];download("resultados_usabilidad_mercado_libre.csv",rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")};
+function download(name,data,type){let blob=new Blob(["\ufeff",data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+init();
+</script>
+</body></html>

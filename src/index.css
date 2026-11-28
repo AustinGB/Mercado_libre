@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ml-bg font-sans text-ml-ink antialiased; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Impresión / PDF del informe final                                   */
+/* ------------------------------------------------------------------ */
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm 15mm;
+  @bottom-right {
+    content: 'Página ' counter(page) ' de ' counter(pages);
+    font: 8pt -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #555;
+  }
+  @bottom-left {
+    content: 'Evaluación de usabilidad · Mercado Libre';
+    font: 8pt -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #555;
+  }
+}
+/* La portada no lleva pie de página. */
+@page :first {
+  @bottom-right { content: none; }
+  @bottom-left { content: none; }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  /* Las gráficas y los recuadros de estado conservan sus colores. */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .report { font-size: 10.5pt; color: #111; }
+  .report a { color: inherit; text-decoration: none; }
+  .report-h2 { break-after: avoid; page-break-after: avoid; }
+  .report h3 { break-after: avoid; page-break-after: avoid; }
+  /* Nada se corta a la mitad: figuras, bloques, tablas cortas y filas. */
+  .report-figure, .report-block, .report-pending, .report-partial { break-inside: avoid; page-break-inside: avoid; }
+  /* Cada tabla se mantiene entera; solo una tabla más larga que una página se divide (con encabezado repetido). */
+  .report-table-wrap { break-inside: avoid; page-break-inside: avoid; }
+  .report-table { break-inside: auto; }
+  .report-table caption { break-after: avoid; }
+  .report-table thead { display: table-header-group; }
+  .report-table tr, .report-table th, .report-table td { break-inside: avoid; page-break-inside: avoid; }
+  .report p, .report li { orphans: 3; widows: 3; }
+  /* En papel no hay cursor: las descripciones emergentes nunca se imprimen. */
+  [role='tooltip'] { display: none !important; }
+}
