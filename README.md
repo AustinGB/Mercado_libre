@@ -4,6 +4,8 @@ Sistema web para organizar, ejecutar, registrar y analizar una prueba de usabili
 **cinco mejoras UX/UI** de Mercado Libre, con 5 participantes y 5 tareas (25 intentos). Proyecto
 académico de la materia **Ingeniería de Usabilidad**.
 
+**Ver en línea:** https://austingb.github.io/Mercado_libre/
+
 > Los resultados provienen exclusivamente de las sesiones reales. La aplicación no genera ni
 > inventa datos. Las tareas se realizan en maquetas locales con datos ficticios: no usa cuentas
 > reales ni realiza compras.
